@@ -103,12 +103,12 @@ function enviarFormulario(event) {
 
 /*/ catalogo productos /*/
 let productos = [
-    { nombre: 'Sérum hidratante', descripcion: 'Ácido hialurónico para piel seca, uso diario mañana y noche.', precio: 8500, fondo: 'fondo-1' },
-    { nombre: 'Crema facial nutritiva', descripcion: 'Textura rica con manteca de karité, ideal para pieles secas y sensibles.', precio: 9200, fondo: 'fondo-2' },
-    { nombre: 'Limpiador facial suave', descripcion: 'Gel de limpieza sin sulfatos, apto para todo tipo de piel.', precio: 6800, fondo: 'fondo-3' },
-    { nombre: 'Protector solar FPS 50', descripcion: 'Fórmula liviana de rápida absorción, sin efecto blanco.', precio: 10500, fondo: 'fondo-4' },
-    { nombre: 'Contorno de ojos', descripcion: 'Reduce ojeras y líneas de expresión con uso constante.', precio: 7900, fondo: 'fondo-1' },
-    { nombre: 'Exfoliante corporal', descripcion: 'Sales marinas y coco, deja la piel suave e hidratada.', precio: 7200, fondo: 'fondo-2' }
+    { nombre: 'Sérum hidratante', descripcion: 'Ácido hialurónico para piel seca, uso diario mañana y noche.', precio: 8500, imagen: 'img/serum.jpeg' },
+    { nombre: 'Crema facial nutritiva', descripcion: 'Textura rica con manteca de karité, ideal para pieles secas y sensibles.', precio: 9200, imagen: 'img/cremafacial.jpeg' },
+    { nombre: 'Limpiador facial suave', descripcion: 'Gel de limpieza sin sulfatos, apto para todo tipo de piel.', precio: 6800, imagen: 'img/limpiador.jpeg' },
+    { nombre: 'Protector solar FPS 50', descripcion: 'Fórmula liviana de rápida absorción, sin efecto blanco.', precio: 10500, imagen: 'img/fps.jpeg' },
+    { nombre: 'Contorno de ojos', descripcion: 'Reduce ojeras y líneas de expresión con uso constante.', precio: 7900, imagen: 'img/contorno.jpeg' },
+    { nombre: 'Exfoliante corporal', descripcion: 'Sales marinas y coco, deja la piel suave e hidratada.', precio: 7200, imagen: 'img/exfoliante.jpeg' }
 ];
 
 function iniciarCatalogo() {
@@ -165,7 +165,9 @@ function mostrarProductos(lista) {
 function crearTarjeta(producto) {
     return '' +
         '<article class="servicios-card">' +
-            '<div class="foto-equipo ' + producto.fondo + '"></div>' +
+            '<div class="foto-equipo ' + producto.fondo + '">' +
+                '<img src="' + producto.imagen + '" alt="' + producto.nombre + '">' +
+            '</div>' +
             '<div class="card-contenido">' +
                 '<h3>' + producto.nombre + '</h3>' +
                 '<p>' + producto.descripcion + '</p>' +
