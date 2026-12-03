@@ -412,6 +412,39 @@ footer {
     color: #5cb85c;
 }
 
+/*/ API: indice UV /*/
+.uv {
+    padding: 0 40px 20px;
+}
+
+.uv-card {
+    background-color: #fbf8f3;
+    border-radius: 16px;
+    padding: 22px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.uv-estado {
+    margin: 0;
+    font-weight: 500;
+    font-size: 1.05rem;
+}
+
+.uv-consejo {
+    margin: 0;
+    color: #6f6058;
+}
+
+.uv-card.uv-bajo { background-color: #a19ef2; }
+.uv-card.uv-moderado { background-color: #ebd37e; }
+.uv-card.uv-alto { background-color: #dc90cd; }
+.uv-card.uv-muy-alto { background-color: #ea9595; }
+.uv-card.uv-extremo { background-color: hwb(5 20% 41%); }
+
 /*/ RESPONSIVE /*/
 @media (max-width: 720px) {
     .categorias-grilla,

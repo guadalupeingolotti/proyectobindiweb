@@ -4,6 +4,7 @@ function iniciar() {
     iniciarMenu();
     iniciarFormulario();
     iniciarCatalogo();
+    iniciarUV();
 }
 
 
@@ -183,4 +184,83 @@ function evitarSalto(evento) {
     if (evento.target.classList.contains('btn-reserva')) {
         evento.preventDefault();
     }
+}
+
+/*/ API pública - Indice UV del dia /*/
+let url = 'https://api.open-meteo.com/v1/forecast?latitude=-34.457&longitude=-58.639&current=temperature_2m&daily=uv_index_max&timezone=America%2FArgentina%2FBuenos_Aires&forecast_days=1';
+
+function iniciarUV() {
+    let tarjeta = document.getElementById('uv-card');
+
+    if (!tarjeta) {
+        return;
+    }
+
+    obtenerUV();
+}
+
+/*/ async/await: el fetch es asincrono, la funcion "espera" la respuesta /*/
+async function obtenerUV() {
+    try {
+        let respuesta = await fetch(url);
+
+        if (!respuesta.ok) {
+            throw new Error('Error HTTP ' + respuesta.status);
+        }
+
+        /*/ la respuesta llega como texto JSON; .json() la convierte en objeto/*/
+        let datos = await respuesta.json();
+
+        let uv = datos.daily.uv_index_max[0];
+        let temperatura = datos.current.temperature_2m;
+
+        if (typeof uv !== 'number') {
+            throw new Error('La respuesta no trae el indice UV');
+        }
+
+        mostrarUV(uv, temperatura);
+    } catch (error) {
+        /*/ Sin internet, API caida o respuesta inesperada/*/
+        mostrarErrorUV();
+    }
+}
+
+function clasificarUV(uv) {
+    if (uv < 3) {
+        return { nivel: 'Bajo', clase: 'uv-bajo', consejo: 'No necesitás protección especial, pero cuidá la hidratación de tu piel.' };
+    } else if (uv < 6) {
+        return { nivel: 'Moderado', clase: 'uv-moderado', consejo: 'Usá protector solar si vas a estar al aire libre.' };
+    } else if (uv < 8) {
+        return { nivel: 'Alto', clase: 'uv-alto', consejo: 'Protector solar FPS 50 y evitá el sol del mediodía.' };
+    } else if (uv < 11) {
+        return { nivel: 'Muy alto', clase: 'uv-muy-alto', consejo: 'Protector solar FPS 50, reaplicalo cada 2 horas y buscá sombra.' };
+    } else {
+        return { nivel: 'Extremo', clase: 'uv-extremo', consejo: 'Evitá exponerte al sol. Si salís, usá protector FPS 50, gorro y anteojos.' };
+    }
+}
+
+function mostrarUV(uv, temperatura) {
+    let tarjeta = document.getElementById('uv-card');
+    let estado = document.getElementById('uv-estado');
+    let consejo = document.getElementById('uv-consejo');
+    let resultado = clasificarUV(uv);
+
+    let texto = 'Hoy en General Pacheco: índice UV máximo ' + uv.toFixed(1) + ' (' + resultado.nivel + ')';
+
+    if (typeof temperatura === 'number') {
+        texto += ' · ' + Math.round(temperatura) + '°C ahora';
+    }
+
+    /*/ textContent (y no innerHTML) porque son datos que vienen de afuera /*/
+    estado.textContent = texto;
+    consejo.textContent = resultado.consejo;
+    tarjeta.className = 'uv-card ' + resultado.clase;
+}
+
+function mostrarErrorUV() {
+    let estado = document.getElementById('uv-estado');
+    let consejo = document.getElementById('uv-consejo');
+
+    estado.textContent = 'No pudimos consultar el índice UV en este momento.';
+    consejo.textContent = 'De todas formas, recordá usar protector solar todos los días.';
 }
