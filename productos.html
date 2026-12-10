@@ -25,7 +25,11 @@
             </ul>
         </nav>
 
-        <div>
+        <div class="header-acciones">
+            <button id="btn-carrito" class="btn-carrito">
+                🛒
+                <span id="contador-carrito">0</span>
+            </button>
             <a href="./contacto.html" class="btn-pill">Contacto</a>
         </div>
     </header>
@@ -57,6 +61,75 @@
             bindi.wellness.beauty
         </a>
     </footer>
+
+        <!-- FONDO OSCURO DEL CARRITO -->
+    <div id="carrito-overlay" class="carrito-overlay"></div>
+
+    <!-- PANEL LATERAL -->
+    <aside id="carrito-panel" class="carrito-panel">
+
+        <div class="carrito-header">
+            <div>
+                <p class="label">BINDI WELLNESS BEAUTY</p>
+                <h2>Mi carrito</h2>
+            </div>
+
+            <button id="cerrar-carrito"
+                    class="cerrar-carrito"
+                    aria-label="Cerrar carrito">
+                ×
+            </button>
+        </div>
+
+        <hr>
+
+        <!-- ACÁ MUESTRA LOS PRODUCTOS -->
+        <div id="carrito-items" class="carrito-items">
+            <p class="carrito-vacio">
+                Tu carrito está vacío.
+            </p>
+        </div>
+
+        <!-- TOTAL -->
+        <div class="carrito-footer">
+
+        <div class="carrito-total">
+            <span>Total</span>
+            <strong id="carrito-total">$0</strong>
+        </div>
+
+        <button class="btn-finalizar" id="finalizar-compra">
+            Finalizar pedido
+        </button>
+
+        <div id="formulario-checkout" class="formulario-checkout">
+
+            <h3>Datos para tu pedido</h3>
+
+            <label for="cliente-nombre">Nombre y apellido</label>
+            <input type="text" id="cliente-nombre"
+                placeholder="Tu nombre completo">
+
+            <label for="cliente-telefono">Teléfono</label>
+            <input type="tel" id="cliente-telefono"
+                placeholder="Tu teléfono">
+
+            <label for="cliente-localidad">Localidad</label>
+            <input type="text" id="cliente-localidad"
+                placeholder="Tu localidad">
+
+            <label for="cliente-direccion">Dirección/ Retiro en tienda</label>
+            <input type="text" id="cliente-direccion"
+                placeholder="Calle y número o retiro">
+
+            <button id="enviar-pedido" class="btn-finalizar">
+                Enviar pedido por WhatsApp
+            </button>
+
+        </div>
+
+    </div>
+    </aside>
 
 <script src="./recursos/funciones.js"></script>
 

@@ -4,6 +4,7 @@ function iniciar() {
     iniciarMenu();
     iniciarFormulario();
     iniciarCatalogo();
+    iniciarCarrito();
     iniciarUV();
 }
 
@@ -174,7 +175,7 @@ function crearTarjeta(producto) {
                 '<p>' + producto.descripcion + '</p>' +
                 '<div class="precio-carrito">' +
                     '<span class="precio">$' + producto.precio.toLocaleString('es-AR') + '</span>' +
-                    '<a href="#" class="btn-reserva">Agregar</a>' +
+                    '<button type="button" class="btn-reserva" data-producto="' + encodeURIComponent(producto.nombre) + '">Agregar</button>' +
                 '</div>' +
             '</div>' +
         '</article>';
@@ -184,6 +185,277 @@ function evitarSalto(evento) {
     if (evento.target.classList.contains('btn-reserva')) {
         evento.preventDefault();
     }
+}
+
+/* ===== CARRITO  ===== */
+
+let carrito = [];
+
+function iniciarCarrito() {
+    // Recuperar carrito guardado
+    try {
+        carrito = JSON.parse(localStorage.getItem('carritoBindi')) || [];
+    } catch (error) {
+        carrito = [];
+    }
+
+    const btnCarrito = document.getElementById('btn-carrito');
+    const cerrar = document.getElementById('cerrar-carrito');
+    const overlay = document.getElementById('carrito-overlay');
+    const panel = document.getElementById('carrito-panel');
+    const lista = document.getElementById('lista-productos');
+
+    if (!btnCarrito || !cerrar || !overlay || !panel) return;
+
+    btnCarrito.addEventListener('click', abrirCarrito);
+    // Mostrar formulario de compra
+    const btnFinalizar = document.getElementById('finalizar-compra');
+    const formulario = document.getElementById('formulario-checkout');
+
+    btnFinalizar.addEventListener('click', function() {
+        if (carrito.length === 0) {
+            alert('Tu carrito está vacío.');
+            return;
+        }
+
+        formulario.classList.toggle('visible');
+
+        btnFinalizar.textContent = formulario.classList.contains('visible')
+            ? 'Volver al carrito'
+            : 'Finalizar pedido';
+    });
+
+    // Enviar pedido por WhatsApp
+    document.getElementById('enviar-pedido')
+    .addEventListener('click', enviarPedidoWhatsApp);
+
+    cerrar.addEventListener('click', cerrarCarrito);
+    overlay.addEventListener('click', cerrarCarrito);
+
+    // Agregar productos
+    if (lista) {
+        lista.addEventListener('click', function(evento) {
+            const boton = evento.target.closest('[data-producto]');
+
+            if (!boton) return;
+
+            const nombre = decodeURIComponent(
+                boton.dataset.producto
+            );
+
+            agregarAlCarrito(nombre);
+        });
+    }
+
+    // Eliminar o modificar cantidades
+    document.getElementById('carrito-items')
+        .addEventListener('click', function(evento) {
+
+            const boton = evento.target.closest('[data-accion]');
+
+            if (!boton) return;
+
+            const nombre = boton.dataset.nombre;
+            const accion = boton.dataset.accion;
+
+            if (accion === 'sumar') cambiarCantidad(nombre, 1);
+            if (accion === 'restar') cambiarCantidad(nombre, -1);
+            if (accion === 'eliminar') eliminarProducto(nombre);
+        });
+
+    mostrarCarrito();
+
+    document.addEventListener('keydown', function(evento) {
+        if (evento.key === 'Escape') cerrarCarrito();
+    });
+}
+
+// Abrir panel
+function abrirCarrito() {
+    document.getElementById('carrito-panel')
+        .classList.add('activo');
+
+    document.getElementById('carrito-overlay')
+        .classList.add('activo');
+
+    document.body.style.overflow = 'hidden';
+}
+
+// Cerrar panel
+function cerrarCarrito() {
+    document.getElementById('carrito-panel')
+        .classList.remove('activo');
+
+    document.getElementById('carrito-overlay')
+        .classList.remove('activo');
+
+    document.body.style.overflow = '';
+}
+
+// Agregar producto
+function agregarAlCarrito(nombre) {
+    const producto = productos.find(p => p.nombre === nombre);
+
+    if (!producto) return;
+
+    const existente = carrito.find(p => p.nombre === nombre);
+
+    if (existente) {
+        existente.cantidad++;
+    } else {
+        carrito.push({
+            nombre: producto.nombre,
+            precio: producto.precio,
+            imagen: producto.imagen,
+            cantidad: 1
+        });
+    }
+
+    guardarCarrito();
+    mostrarCarrito();
+    abrirCarrito();
+}
+
+// Modificar cantidades
+function cambiarCantidad(nombre, cambio) {
+    const producto = carrito.find(p => p.nombre === nombre);
+
+    if (!producto) return;
+
+    producto.cantidad += cambio;
+
+    if (producto.cantidad <= 0) {
+        eliminarProducto(nombre);
+        return;
+    }
+
+    guardarCarrito();
+    mostrarCarrito();
+}
+
+// Eliminar producto
+function eliminarProducto(nombre) {
+    carrito = carrito.filter(p => p.nombre !== nombre);
+
+    guardarCarrito();
+    mostrarCarrito();
+}
+
+// Guardar en navegador
+function guardarCarrito() {
+    localStorage.setItem('carritoBindi', JSON.stringify(carrito));
+}
+
+// Mostrar carrito
+function mostrarCarrito() {
+    const contenedor = document.getElementById('carrito-items');
+    const contador = document.getElementById('contador-carrito');
+    const totalElemento = document.getElementById('carrito-total');
+
+    if (!contenedor || !contador || !totalElemento) return;
+
+    const cantidadTotal = carrito.reduce(
+        (total, p) => total + p.cantidad, 0
+    );
+
+    const precioTotal = carrito.reduce(
+        (total, p) => total + p.precio * p.cantidad, 0
+    );
+
+    contador.textContent = cantidadTotal;
+
+    totalElemento.textContent = precioTotal.toLocaleString(
+        'es-AR',
+        { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }
+    );
+
+    if (carrito.length === 0) {
+        contenedor.innerHTML =
+            '<p class="carrito-vacio">Tu carrito está vacío.</p>';
+        return;
+    }
+
+    contenedor.innerHTML = carrito.map(p => `
+        <article class="producto-carrito">
+            <div>
+                <h3>${p.nombre}</h3>
+                <p>${p.precio.toLocaleString('es-AR', {
+                    style: 'currency',
+                    currency: 'ARS',
+                    maximumFractionDigits: 0
+                })}</p>
+
+                <div class="controles-cantidad">
+                    <button data-accion="restar"
+                        data-nombre="${p.nombre}">−</button>
+
+                    <span>${p.cantidad}</span>
+
+                    <button data-accion="sumar"
+                        data-nombre="${p.nombre}">+</button>
+                </div>
+            </div>
+
+            <button data-accion="eliminar"
+                data-nombre="${p.nombre}">
+                Eliminar
+            </button>
+        </article>
+    `).join('');
+}
+
+function enviarPedidoWhatsApp() {
+
+    const nombre = document.getElementById('cliente-nombre').value.trim();
+    const telefono = document.getElementById('cliente-telefono').value.trim();
+    const localidad = document.getElementById('cliente-localidad').value.trim();
+    const direccion = document.getElementById('cliente-direccion').value.trim();
+
+    if (!nombre || !telefono || !localidad || !direccion) {
+        alert('Por favor, completá todos tus datos.');
+        return;
+    }
+
+    if (carrito.length === 0) {
+        alert('Tu carrito está vacío.');
+        return;
+    }
+
+    const total = carrito.reduce(
+        (suma, producto) => suma + producto.precio * producto.cantidad,
+        0
+    );
+
+    let mensaje = `¡Hola Bindi! Quiero realizar un pedido.
+
+MIS DATOS
+
+    Nombre: ${nombre}
+    Teléfono: ${telefono}
+    Localidad: ${localidad}
+    Dirección/ Retiro en tienda: ${direccion}
+
+MI PEDIDO
+    `;
+        carrito.forEach(producto => {
+            mensaje += `
+    ${producto.nombre}
+    Cantidad: ${producto.cantidad}
+    Subtotal: $${producto.precio * producto.cantidad}
+    `;
+        });
+
+    mensaje += `
+TOTAL: $${total}
+
+Quisiera coordinar el método de pago y el envío.
+¡Muchas gracias!`;
+
+    const numeroWhatsApp = '5491124089228';
+
+    const enlace = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+
+    window.open(enlace, '_blank');
 }
 
 /*/ API pública - Indice UV del dia /*/
