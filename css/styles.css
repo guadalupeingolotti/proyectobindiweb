@@ -719,8 +719,14 @@ footer {
     }
 
     .header-acciones {
-        flex-wrap: wrap;
-        justify-content: center;
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+    }
+    .btn-carrito{
+        margin-left: auto;
+        alingn-self: flex-end;
     }
     .categorias-grilla,
     .servicios-grilla {
