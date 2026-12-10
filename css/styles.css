@@ -688,6 +688,7 @@ footer {
 @media (max-width: 480px) {
     .btn-menu {
         display: block;
+        align-self: flex-start;
     }
     .nav{
         display: none;
@@ -710,7 +711,6 @@ footer {
     }
     .logo {
         width: 100%;
-        text-align: center;
     }
     .carrito-panel {
         width: 100%;
@@ -740,8 +740,10 @@ footer {
         padding: 20px;
     }
     .nav-list {
+        display: flex;
         flex-direction: column;
-        text-align: center;
+        align-self: flex-start;
+        text-align: left;
         gap: 30px;
     }
 }
