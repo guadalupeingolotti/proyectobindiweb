@@ -193,6 +193,47 @@ hr {
     margin: 15px 0;
 }
 
+/*/ categorias desplegables (servicios) /*/
+.categoria {
+    margin: 0;
+}
+
+.categoria-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 14px 0;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #d8cabb;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    color: #453737;
+    text-align: left;
+    cursor: pointer;
+}
+
+.categoria-titulo:hover,
+.categoria-titulo[aria-expanded="true"] {
+    color: #a54771;
+}
+
+.categoria-icono {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.servicios-grilla.categoria-contenido {
+    display: none;
+}
+
+.servicios-grilla.categoria-contenido.activo {
+    display: grid;
+}
+
 .servicios-grilla {
     display: grid;
     grid-template-columns: repeat(3, 1fr);

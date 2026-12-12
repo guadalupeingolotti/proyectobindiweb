@@ -4,6 +4,7 @@ function iniciar() {
     iniciarMenu();
     iniciarFormulario();
     iniciarCatalogo();
+    iniciarCategorias();
     iniciarCarrito();
     iniciarUV();
 }
@@ -535,4 +536,24 @@ function mostrarErrorUV() {
 
     estado.textContent = 'No pudimos consultar el índice UV en este momento.';
     consejo.textContent = 'De todas formas, recordá usar protector solar todos los días.';
+}
+
+
+/*/ servicios: categorias desplegables /*/
+function iniciarCategorias() {
+    let botones = document.querySelectorAll('.categoria-titulo');
+
+    for (let i = 0; i < botones.length; i++) {
+        botones[i].addEventListener('click', toggleCategoria);
+    }
+}
+
+function toggleCategoria(evento) {
+    let boton = evento.currentTarget;
+    // el boton esta dentro del h3; la grilla de servicios es el elemento que sigue al h3
+    let contenido = boton.parentElement.nextElementSibling;
+    let abierta = contenido.classList.toggle('activo');
+
+    boton.setAttribute('aria-expanded', abierta);
+    boton.querySelector('.categoria-icono').textContent = abierta ? '−' : '+';
 }
