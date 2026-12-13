@@ -106,12 +106,19 @@ function enviarFormulario(event) {
 
 /*/ catalogo productos /*/
 let productos = [
-    { nombre: 'Sérum hidratante', descripcion: 'Ácido hialurónico para piel seca, uso diario mañana y noche.', precio: 8500, imagen: 'img/serum.jpeg' },
-    { nombre: 'Crema facial nutritiva', descripcion: 'Textura rica con manteca de karité, ideal para pieles secas y sensibles.', precio: 9200, imagen: 'img/cremafacial.jpeg' },
-    { nombre: 'Limpiador facial suave', descripcion: 'Gel de limpieza sin sulfatos, apto para todo tipo de piel.', precio: 6800, imagen: 'img/limpiador.jpeg' },
-    { nombre: 'Protector solar FPS 50', descripcion: 'Fórmula liviana de rápida absorción, sin efecto blanco.', precio: 10500, imagen: 'img/fps.jpeg' },
-    { nombre: 'Contorno de ojos', descripcion: 'Reduce ojeras y líneas de expresión con uso constante.', precio: 7900, imagen: 'img/contorno.jpeg' },
-    { nombre: 'Exfoliante corporal', descripcion: 'Sales marinas y coco, deja la piel suave e hidratada.', precio: 7200, imagen: 'img/exfoliante.jpeg' }
+    { nombre: 'ABIB | Mascarilla facial hidratante Collagen Sedum Jelly', descripcion: 'Descripcion', precio: 12500, imagen: 'img/abibMask.png' },
+    { nombre: 'ABIB | Mascarilla reafirmante con colageno y leche', descripcion: 'Descripcion', precio: 7500, imagen: 'img/abibMaskDos.png' },
+    { nombre: 'ABIB | Pads contorno de ojos PDRN Retinal Glow Jelly', descripcion: 'Descripcion', precio: 69900, imagen: 'img/abibContorno.png' },
+    { nombre: 'ABIB | Crema revitalizante nutritiva con rosa de Jericho', descripcion: 'Descripcion.', precio: 69900, imagen: 'img/abibCremaJericho.png' },
+    { nombre: 'ABIB | Pads contorno de ojos con collagen Jericho Rose Jelly', descripcion: 'Descripcion.', precio: 69900, imagen: 'img/abibContornoDos.png' },
+    { nombre: 'ABIB | Tonico pads reafirmentes e hidratantes Jericho Rose', descripcion: 'Descripcion.', precio: 63000, imagen: 'img/abibPads.png' },
+    { nombre: 'ABIB | Serum reafirmante de Jericho Rose', descripcion: 'Descripcion.', precio: 69900, imagen: 'img/abibSerum.png' },
+    { nombre: 'ABIB | Protector solar facial, Heartleaf Mild', descripcion: 'Descripcion.', precio: 58000, imagen: 'img/abibSPF.png' },
+    { nombre: 'ABIB | Heartleaf Crema calmante', descripcion: 'Descripcion.', precio: 69900, imagen: 'img/abibCremaCalmante.png' },
+    { nombre: 'ABIB | Serum calmante con Centella asiatica Heartleaf', descripcion: 'Descripcion.', precio: 62000, imagen: 'img/abibSerumCalmanteUno.png' },
+    { nombre: 'ABIB | Tonico calmante Heartleaf Touch 80 pads', descripcion: 'Descripcion.', precio: 63000, imagen: 'img/abibTonico.png' },
+    { nombre: 'ABIB | Espuma limpiadora Acne Heartleaf', descripcion: 'Descripcion.', precio: 46000, imagen: 'img/abibEspuma.png' },
+    { nombre: 'ABIB | Aceite limpiador Heartleaf', descripcion: 'Descripcion.', precio: 69900, imagen: 'img/abibAceite.png' },
 ];
 
 function iniciarCatalogo() {
