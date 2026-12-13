@@ -119,6 +119,12 @@ let productos = [
     { nombre: 'ABIB | Tonico calmante Heartleaf Touch 80 pads', descripcion: 'Descripcion.', precio: 63000, imagen: 'img/abibTonico.png' },
     { nombre: 'ABIB | Espuma limpiadora Acne Heartleaf', descripcion: 'Descripcion.', precio: 46000, imagen: 'img/abibEspuma.png' },
     { nombre: 'ABIB | Aceite limpiador Heartleaf', descripcion: 'Descripcion.', precio: 69900, imagen: 'img/abibAceite.png' },
+
+    { nombre: 'NUMBUZIN | NO.5+ Mascarilla Calmante Pantotheric B5 Hyaluronic', descripcion: 'Descripcion.', precio: 7500, imagen: 'img/nunbuzinMask.png' },
+    { nombre: 'NUNBUZIN | NO.5+ Mascarilla Iluminadora Vitamina Glutathione', descripcion: 'Descripcion.', precio: 7500, imagen: 'img/nunbuzinMaskDos.png' },
+    { nombre: 'NUNBUZIN | NO.5+ Crema Iluminadora Vitamina Glutathione', descripcion: 'Descripcion.', precio: 75000, imagen: 'img/nunbuzinCrema.png' },
+    { nombre: 'NUNBUZIN | NO.5+ Serum Iluminador Vitamina Glutathione', descripcion: 'Descripcion.', precio: 72000, imagen: 'img/nunbuzinSerum.png' },
+    { nombre: 'NUNBUZIN | NO.5+ Tonico Pads Iluminador Vitamina Glutathione', descripcion: 'Descripcion.', precio: 72000, imagen: 'img/nunbuzinPads.png' },
 ];
 
 function iniciarCatalogo() {
