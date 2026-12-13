@@ -125,6 +125,17 @@ let productos = [
     { nombre: 'NUNBUZIN | NO.5+ Crema Iluminadora Vitamina Glutathione', descripcion: 'Descripcion.', precio: 75000, imagen: 'img/nunbuzinCrema.png' },
     { nombre: 'NUNBUZIN | NO.5+ Serum Iluminador Vitamina Glutathione', descripcion: 'Descripcion.', precio: 72000, imagen: 'img/nunbuzinSerum.png' },
     { nombre: 'NUNBUZIN | NO.5+ Tonico Pads Iluminador Vitamina Glutathione', descripcion: 'Descripcion.', precio: 72000, imagen: 'img/nunbuzinPads.png' },
+
+    { nombre: 'PURITO | TXA 6 Niacinamide 10 RETINAL Serum', descripcion: 'Descripcion.', precio: 69900, imagen: 'img/puritoSerum.png' },
+    { nombre: 'PURITO | Serum anti-imperfecciones Azelaic Acid 10 Kojic', descripcion: 'Descripcion.', precio: 69900, imagen: 'img/puritoSerumDos.png' },
+
+    { nombre: 'ARENCIA | Limpiador Descongestivo Fresh Green Rice Mochi', descripcion: 'Descripcion.', precio: 56900, imagen: 'img/arenciaVerde.png' },
+    { nombre: 'ARENCIA | Limpiador Equilibrante Fresh Rosehip Rice Mochi', descripcion: 'Descripcion.', precio: 569000, imagen: 'img/arenciaRosa.png' },
+    { nombre: 'ARENCIA | Limpiador Clarificante Blue Hyssop + Rice Mochi', descripcion: 'Descripcion.', precio: 56900, imagen: 'img/arenciaAzul.png' },
+    { nombre: 'ARENCIA | Serum Concentrado Vitamina C Shot', descripcion: 'Descripcion.', precio: 57900, imagen: 'img/arenciaSerumVitaminaC.png' },
+    { nombre: 'ARENCIA | Serum nocturno con Retinal Shot', descripcion: 'Descripcion.', precio: 57900, imagen: 'img/arenciaSerumNocturno.png' },
+
+
 ];
 
 function iniciarCatalogo() {
