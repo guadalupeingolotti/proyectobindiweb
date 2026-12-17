@@ -44,6 +44,39 @@ header {
     font-size: 0.95rem;
 }
 
+/*/ SUBMENU DE MARCAS (Productos) /*/
+header {
+    position: relative;
+}
+
+
+
+.submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    justify-content: center;
+    gap: 40px;
+    margin: 0;
+    padding: 14px 40px;
+    list-style: none;
+    background-color: #fbf8f3;
+    border-top: 1px solid #d8cabb;
+    box-shadow: 0 8px 20px rgba(69, 55, 55, 0.08);
+    z-index: 50;
+}
+
+.menu-productos:hover .submenu,
+.menu-productos:focus-within .submenu {
+    display: flex;
+}
+
+.submenu a:hover {
+    color: #a54771;
+}
+
 /*/ BOTONES TIPO PILL /*/
 .btn-pill {
     display: inline-block;
@@ -888,6 +921,23 @@ footer {
     }
     .mision, .categorias, .servicios, .contacto {
         padding: 20px;
+    }
+    .menu-productos {
+        padding-bottom: 0;
+        margin-bottom: 0;
+    }
+    .submenu {
+        display: block;
+        position: static;
+        padding: 12px 0 0 16px;
+        background: none;
+        border: none;
+        box-shadow: none;
+    }
+    .submenu a {
+        display: block;
+        padding: 6px 0;
+        color: #6f6058;
     }
     .nav-list {
         display: flex;
