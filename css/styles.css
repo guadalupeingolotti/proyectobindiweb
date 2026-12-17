@@ -711,6 +711,92 @@ footer {
     margin-top: 10px;
 }
 
+/*/ DETALLE DE PRODUCTO /*/
+.detalle-seccion {
+    padding: 20px 40px 40px;
+}
+
+.btn-volver {
+    display: inline-block;
+    padding: 8px 18px;
+    border: 1px solid #453737;
+    border-radius: 30px;
+    color: #453737;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.btn-volver:hover {
+    background-color: #453737;
+    color: #fbf8f3;
+}
+
+.detalle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.detalle-foto {
+    background: none;
+    border-radius: 0;
+    overflow: visible;
+}
+
+.detalle-foto img {
+    display: block;
+    width: 100%;
+    max-height: 520px;
+    object-fit: contain;
+    border-radius: 16px;
+}
+
+.detalle-info h2 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.detalle-descripcion {
+    color: #6f6058;
+    line-height: 1.6;
+}
+
+.detalle-precio {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin: 20px 0;
+}
+
+.btn-agregar {
+    padding: 12px 28px;
+    background-color: #453737;
+    color: #fbf8f3;
+    border: none;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.btn-agregar:hover {
+    background-color: #a54771;
+}
+
+.ver-mas {
+    color: #2f091a;
+    text-decoration: underline;
+}
+
+.foto-equipo a {
+    display: block;
+}
+
+.foto-equipo img {
+    display: block;
+}
+
 /*/ RESPONSIVE /*/
 @media (max-width: 720px) {
     .categorias-grilla,
@@ -725,6 +811,16 @@ footer {
     }
     .contacto-grilla {
         grid-template-columns: 1fr;
+    }
+    .detalle {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .detalle-seccion {
+        padding: 20px;
+    }
+    .btn-agregar {
+        width: 100%;
     }
 }
 

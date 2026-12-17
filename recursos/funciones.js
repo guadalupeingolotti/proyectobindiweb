@@ -4,6 +4,7 @@ function iniciar() {
     iniciarMenu();
     iniciarFormulario();
     iniciarCatalogo();
+    iniciarDetalle();
     iniciarCategorias();
     iniciarCarrito();
     iniciarUV();
@@ -190,14 +191,18 @@ function mostrarProductos(lista) {
 }
 
 function crearTarjeta(producto) {
+    let enlace = './detalle.html?id=' + productos.indexOf(producto);
+
     return '' +
         '<article class="servicios-card">' +
             '<div class="foto-equipo ' + producto.fondo + '">' +
-                '<img src="' + producto.imagen + '" alt="' + producto.nombre + '">' +
+                '<a href="' + enlace + '">' +
+                    '<img src="' + producto.imagen + '" alt="' + producto.nombre + '">' +
+                '</a>' +
             '</div>' +
             '<div class="card-contenido">' +
                 '<h3>' + producto.nombre + '</h3>' +
-                '<p>' + producto.descripcion + '</p>' +
+                '<p><a class="ver-mas" href="' + enlace + '">Ver más</a></p>' +
                 '<div class="precio-carrito">' +
                     '<span class="precio">$' + producto.precio.toLocaleString('es-AR') + '</span>' +
                     '<button type="button" class="btn-reserva" data-producto="' + encodeURIComponent(producto.nombre) + '">Agregar</button>' +
@@ -210,6 +215,39 @@ function evitarSalto(evento) {
     if (evento.target.classList.contains('btn-reserva')) {
         evento.preventDefault();
     }
+}
+
+/* ===== DETALLE DE PRODUCTO ===== */
+
+function iniciarDetalle() {
+    let detalle = document.getElementById('detalle-producto');
+
+    if (!detalle) {
+        return;
+    }
+
+    // el id viene en la URL: detalle.html?id=3 (posicion del producto en el array)
+    let id = parseInt(new URLSearchParams(window.location.search).get('id'), 10);
+    let producto = productos[id];
+
+    if (!producto) {
+        detalle.innerHTML = '<p>No encontramos ese producto. Volvé a la tienda para elegir otro.</p>';
+        return;
+    }
+
+    document.title = producto.nombre + ' - Bindi wellness beauty';
+
+    let imagen = document.getElementById('detalle-imagen');
+    imagen.src = producto.imagen;
+    imagen.alt = producto.nombre;
+
+    document.getElementById('detalle-nombre').textContent = producto.nombre;
+    document.getElementById('detalle-descripcion').textContent = producto.descripcion;
+    document.getElementById('detalle-precio').textContent = '$' + producto.precio.toLocaleString('es-AR');
+
+    // el boton usa el mismo data-producto que las tarjetas
+    document.getElementById('detalle-agregar')
+        .setAttribute('data-producto', encodeURIComponent(producto.nombre));
 }
 
 /* ===== CARRITO  ===== */
@@ -228,7 +266,6 @@ function iniciarCarrito() {
     const cerrar = document.getElementById('cerrar-carrito');
     const overlay = document.getElementById('carrito-overlay');
     const panel = document.getElementById('carrito-panel');
-    const lista = document.getElementById('lista-productos');
 
     if (!btnCarrito || !cerrar || !overlay || !panel) return;
 
@@ -257,20 +294,18 @@ function iniciarCarrito() {
     cerrar.addEventListener('click', cerrarCarrito);
     overlay.addEventListener('click', cerrarCarrito);
 
-    // Agregar productos
-    if (lista) {
-        lista.addEventListener('click', function(evento) {
-            const boton = evento.target.closest('[data-producto]');
+    // Agregar productos (productos.html y detalle.html)
+    document.addEventListener('click', function(evento) {
+        const boton = evento.target.closest('[data-producto]');
 
-            if (!boton) return;
+        if (!boton) return;
 
-            const nombre = decodeURIComponent(
-                boton.dataset.producto
-            );
+        const nombre = decodeURIComponent(
+            boton.dataset.producto
+        );
 
-            agregarAlCarrito(nombre);
-        });
-    }
+        agregarAlCarrito(nombre);
+    });
 
     // Eliminar o modificar cantidades
     document.getElementById('carrito-items')

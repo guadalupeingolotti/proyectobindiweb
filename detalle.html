@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producto - Bindi wellness beauty</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+<!-- HEADER: logo, menu y boton de contacto -->
+    <header>
+        <a href="./index.html" class="logo">bindi</a>
+
+        <button id="btn-menu" class="btn-menu" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+
+        <nav class="nav">
+            <ul class="nav-list">
+                <li><a href="./index.html">Inicio</a></li>
+                <li><a href="./servicios.html">Servicios</a></li>
+                <li><a href="./productos.html">Productos</a></li>
+                <li><a href="./nosotras.html">Nosotras</a></li>
+                <li><a href="./contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="header-acciones">
+            <button id="btn-carrito" class="btn-carrito">
+                🛒
+                <span id="contador-carrito">0</span>
+            </button>
+        </div>
+    </header>
+
+<!-- contenido principal -->
+    <main>
+        <section class="detalle-seccion">
+            <a href="./productos.html" class="btn-volver">← Volver a productos</a>
+
+            <article class="detalle" id="detalle-producto">
+                <div class="detalle-foto">
+                    <img id="detalle-imagen" src="" alt="">
+                </div>
+
+                <div class="detalle-info">
+                    <p class="label">Tienda</p>
+                    <h2 id="detalle-nombre"></h2>
+                    <hr>
+                    <p id="detalle-descripcion" class="detalle-descripcion"></p>
+                    <p id="detalle-precio" class="detalle-precio"></p>
+                    <button type="button" id="detalle-agregar" class="btn-agregar">Agregar al carrito</button>
+                </div>
+            </article>
+        </section>
+    </main>
+
+<!-- FOOTER -->
+    <footer>
+        <p>Bindi. 2026. Centro de estética.</p>
+        <a href="https://www.instagram.com/bindi.wellness.beauty?utm_source=ig_web_button_share_sheet&stkn=ZDNlZDc0MzIxNw==" class="footer-ig">
+            <img src="./img/igpng.png" width="18px" alt="Instagram">
+            bindi.wellness.beauty
+        </a>
+    </footer>
+
+        <!-- FONDO OSCURO DEL CARRITO -->
+    <div id="carrito-overlay" class="carrito-overlay"></div>
+
+    <!-- PANEL LATERAL -->
+    <aside id="carrito-panel" class="carrito-panel">
+
+        <div class="carrito-header">
+            <div>
+                <p class="label">BINDI WELLNESS BEAUTY</p>
+                <h2>Mi carrito</h2>
+            </div>
+
+            <button id="cerrar-carrito"
+                    class="cerrar-carrito"
+                    aria-label="Cerrar carrito">
+                ×
+            </button>
+        </div>
+
+        <hr>
+
+        <!-- ACÁ MUESTRA LOS PRODUCTOS -->
+        <div id="carrito-items" class="carrito-items">
+            <p class="carrito-vacio">
+                Tu carrito está vacío.
+            </p>
+        </div>
+
+        <!-- TOTAL -->
+        <div class="carrito-footer">
+
+        <div class="carrito-total">
+            <span>Total</span>
+            <strong id="carrito-total">$0</strong>
+        </div>
+
+        <button class="btn-finalizar" id="finalizar-compra">
+            Finalizar pedido
+        </button>
+
+        <div id="formulario-checkout" class="formulario-checkout">
+
+            <h3>Datos para tu pedido</h3>
+
+            <label for="cliente-nombre">Nombre y apellido</label>
+            <input type="text" id="cliente-nombre"
+                placeholder="Tu nombre completo">
+
+            <label for="cliente-telefono">Teléfono</label>
+            <input type="tel" id="cliente-telefono"
+                placeholder="Tu teléfono">
+
+            <label for="cliente-localidad">Localidad</label>
+            <input type="text" id="cliente-localidad"
+                placeholder="Tu localidad">
+
+            <label for="cliente-direccion">Dirección/ Retiro en tienda</label>
+            <input type="text" id="cliente-direccion"
+                placeholder="Calle y número o retiro">
+
+            <button id="enviar-pedido" class="btn-finalizar">
+                Enviar pedido por WhatsApp
+            </button>
+
+        </div>
+
+        </div>
+        </aside>
+
+<script src="./recursos/funciones.js"></script>
+
+</body>
+</html>
