@@ -49,7 +49,11 @@ header {
     position: relative;
 }
 
-
+.menu-productos {
+    /* amplia la zona de hover hasta el borde inferior del header sin mover los links */
+    padding-bottom: 30px;
+    margin-bottom: -30px;
+}
 
 .submenu {
     display: none;
